@@ -1,0 +1,3 @@
+{
+  "extends": "@cracker_news/config/tsconfig.base.json"
+}

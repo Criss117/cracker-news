@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "scheme": "cracker_news",
+    "userInterfaceStyle": "automatic",
+    "orientation": "default",
+    "web": {
+      "bundler": "metro"
+    },
+    "name": "cracker_news",
+    "slug": "cracker_news",
+    "plugins": ["expo-font"],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
