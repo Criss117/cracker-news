@@ -1,4 +1,4 @@
-import { createContext } from "@cracker_news/api/context";
+import { Elysia } from "elysia";
 import { appRouter } from "@cracker_news/api/routers/index";
 import { env } from "@cracker_news/env/server";
 import { cors } from "@elysiajs/cors";
@@ -6,8 +6,8 @@ import { OpenAPIHandler } from "@orpc/openapi/fetch";
 import { OpenAPIReferencePlugin } from "@orpc/openapi/plugins";
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
+import { RequestHeadersPlugin } from "@orpc/server/plugins";
 import { ZodToJsonSchemaConverter } from "@orpc/zod/zod4";
-import { Elysia } from "elysia";
 
 const rpcHandler = new RPCHandler(appRouter, {
   interceptors: [
@@ -15,12 +15,15 @@ const rpcHandler = new RPCHandler(appRouter, {
       console.error(error);
     }),
   ],
+  plugins: [new RequestHeadersPlugin()],
 });
+
 const apiHandler = new OpenAPIHandler(appRouter, {
   plugins: [
     new OpenAPIReferencePlugin({
       schemaConverters: [new ZodToJsonSchemaConverter()],
     }),
+    new RequestHeadersPlugin(),
   ],
   interceptors: [
     onError((error) => {
@@ -41,7 +44,6 @@ new Elysia()
     async (context) => {
       const { response } = await rpcHandler.handle(context.request, {
         prefix: "/rpc",
-        context: await createContext({ context }),
       });
       return response ?? new Response("Not Found", { status: 404 });
     },
@@ -54,7 +56,6 @@ new Elysia()
     async (context) => {
       const { response } = await apiHandler.handle(context.request, {
         prefix: "/api-reference",
-        context: await createContext({ context }),
       });
       return response ?? new Response("Not Found", { status: 404 });
     },
@@ -63,6 +64,6 @@ new Elysia()
     },
   )
   .get("/", () => "OK")
-  .listen(3000, () => {
-    console.log("Server is running on http://localhost:3000");
+  .listen(8080, () => {
+    console.log("Server is running on http://localhost:8080");
   });

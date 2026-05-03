@@ -1,11 +1,11 @@
 import type { RouterClient } from "@orpc/server";
 
-import { publicProcedure } from "../index";
+import { storiesProcedures } from "@api/core/stories/stories.procedures";
+import { commentsProcedures } from "@api/core/comments/comments.procedure";
 
 export const appRouter = {
-  healthCheck: publicProcedure.handler(() => {
-    return "OK";
-  }),
+  stories: storiesProcedures,
+  comments: commentsProcedures,
 };
 export type AppRouter = typeof appRouter;
 export type AppRouterClient = RouterClient<typeof appRouter>;
