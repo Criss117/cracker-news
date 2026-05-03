@@ -10,6 +10,8 @@ export const publicProcedure = o;
 export const authedProcedure = o.use(({ next, context }) => {
   const deviceId = context.reqHeaders?.get("x-device-id");
 
+  console.log({ deviceId });
+
   // if (!deviceId)
   //   throw new ORPCError("BAD_REQUEST", {
   //     message: "Missing device id",

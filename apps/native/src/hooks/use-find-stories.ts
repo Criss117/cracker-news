@@ -16,11 +16,10 @@ export function findStoriesQueryOptions(type: HackerNewsStoryType) {
     },
     getNextPageParam: (lastPage) =>
       lastPage.nextPage ? { page: lastPage.nextPage } : null,
-    input: (pageParam) => {
-      return {
-        page: pageParam.page,
-      };
-    },
+    input: (pageParam) => ({
+      page: pageParam.page,
+      type,
+    }),
   });
 }
 

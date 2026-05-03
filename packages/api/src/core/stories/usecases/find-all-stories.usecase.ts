@@ -3,17 +3,15 @@ import {
   hackerNewsRepository,
   type HackerNewsRepository,
 } from "@cracker_news/api/core/stories/repositories/hacker-news.repository";
-
-type Options = {
-  page: number;
-};
+import type { FindStoriesDto } from "../dtos/find-stories.dto";
 
 export class FindAllStoriesUseCase {
   constructor(private readonly _hackerNewsRepository: HackerNewsRepository) {}
 
-  public async execute(options: Options) {
-    const [storyIds, errorIds] =
-      await this._hackerNewsRepository.getStoryIds("top");
+  public async execute(options: FindStoriesDto) {
+    const [storyIds, errorIds] = await this._hackerNewsRepository.getStoryIds(
+      options.type,
+    );
 
     if (errorIds) throw errorIds;
 
