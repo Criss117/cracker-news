@@ -7,7 +7,7 @@
     "outDir": "dist",
     "composite": true,
     "paths": {
-      "@api/*": ["./src/*"]
+      "@cracker_news/api/*": ["./src/*"]
     }
   }
 }

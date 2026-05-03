@@ -2,22 +2,13 @@ import { MAX_FETCH_SIZE } from "@cracker_news/utils/constants";
 import { resultFactory, tryCatch } from "@cracker_news/utils/trycatch";
 import pLimit from "p-limit";
 
-import type { HackerNewsItem } from "./entities/hacker-news-item.entity";
 import { toStorySummary } from "./mappers/story.mapper";
+import type {
+  HackerNewsItem,
+  HackerNewsStoryType,
+} from "@cracker_news/utils/types/hacker-news-types";
 
 const limitConcurrency = pLimit(5);
-
-export const HackerNewsStory = {
-  TOP: "top",
-  NEW: "new",
-  BEST: "best",
-  ASK: "ask",
-  SHOW: "show",
-  JOB: "job",
-} as const;
-
-export type HackerNewsStoryType =
-  (typeof HackerNewsStory)[keyof typeof HackerNewsStory];
 
 export class HackerNewsRepository {
   private readonly _hackerNewsApiUrl = "https://hacker-news.firebaseio.com/v0";
@@ -28,7 +19,13 @@ export class HackerNewsRepository {
       return resultFactory.failure(new Error("Too many ids"));
 
     const promises = ids.map((id) =>
-      limitConcurrency(async () => this.getStory(id)),
+      limitConcurrency(async () => {
+        const [data, err] = await this.getStory(id);
+
+        if (err) throw err;
+
+        return data;
+      }),
     );
 
     return tryCatch(Promise.all(promises));

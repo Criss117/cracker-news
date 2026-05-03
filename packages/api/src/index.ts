@@ -1,30 +1,11 @@
-import { ORPCError, os, type Route } from "@orpc/server";
-import type { RequestHeadersPluginContext } from "@orpc/server/plugins";
+import type { RouterClient } from "@orpc/server";
+import { storiesProcedures } from "@cracker_news/api/core/stories/stories.procedures";
+import { commentsProcedures } from "@cracker_news/api/core/comments/comments.procedure";
 
-export interface ORPCContext extends RequestHeadersPluginContext {}
+export const appRouter = {
+  stories: storiesProcedures,
+  comments: commentsProcedures,
+};
 
-export const o = os.$context<ORPCContext>();
-
-export function publicProcedure(route: Route) {
-  return o.route(route);
-}
-
-export function authedProcedure(route: Route) {
-  return publicProcedure(route).use(({ next, context }) => {
-    const deviceId = context.reqHeaders?.get("x-device-id");
-
-    // if (!deviceId)
-    //   throw new ORPCError("BAD_REQUEST", {
-    //     message: "Missing device id",
-    //   });
-
-    return next({
-      context: {
-        ...context,
-        auth: {
-          deviceId,
-        },
-      },
-    });
-  });
-}
+export type AppRouter = typeof appRouter;
+export type AppRouterClient = RouterClient<typeof appRouter>;

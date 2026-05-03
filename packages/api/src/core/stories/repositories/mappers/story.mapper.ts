@@ -1,5 +1,5 @@
-import type { StorySummary } from "@api/core/stories/entities/story.entity";
-import type { HackerNewsItem } from "@api/core/stories/repositories/entities/hacker-news-item.entity";
+import type { HackerNewsItem } from "@cracker_news/utils/types/hacker-news-types";
+import type { StorySummary } from "@cracker_news/api/core/stories/entities/story.entity";
 
 export function toStorySummary(hackerNewsItem: HackerNewsItem): StorySummary {
   return {

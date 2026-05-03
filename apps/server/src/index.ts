@@ -1,5 +1,5 @@
 import { Elysia } from "elysia";
-import { appRouter } from "@cracker_news/api/routers/index";
+import { appRouter } from "@cracker_news/api/index";
 import { env } from "@cracker_news/env/server";
 import { cors } from "@elysiajs/cors";
 import { OpenAPIHandler } from "@orpc/openapi/fetch";
@@ -64,6 +64,6 @@ new Elysia()
     },
   )
   .get("/", () => "OK")
-  .listen(8080, () => {
+  .listen({ port: 8080, hostname: "0.0.0.0" }, () => {
     console.log("Server is running on http://localhost:8080");
   });

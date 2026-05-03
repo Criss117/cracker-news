@@ -1,8 +1,8 @@
+import { DEFAULT_LIMIT } from "@cracker_news/utils/constants";
 import {
   hackerNewsRepository,
   type HackerNewsRepository,
-} from "@api/core/stories/repositories/hacker-news.repository";
-import { DEFAULT_LIMIT } from "@cracker_news/utils/constants";
+} from "@cracker_news/api/core/stories/repositories/hacker-news.repository";
 
 type Options = {
   page: number;

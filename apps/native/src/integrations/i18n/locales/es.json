@@ -1,0 +1,27 @@
+{
+  "screens": {
+    "top": "Populares",
+    "new": "Novedades",
+    "ask": "Preguntas",
+    "show": "Mostrar",
+    "jobs": "Empleos",
+    "settings": "Ajustes"
+  },
+  "common": {
+    "comments": "comentarios",
+    "comments_disclaimer": "Es posible que los comentarios no estén actualizados. Puedes ir a la publicación original en Hacker News para ver los últimos comentarios.",
+    "view_on_hn": "Ver en Hacker News",
+    "by": "por",
+    "show-more": "Mostrar más",
+    "show-less": "Mostrar menos",
+    "no-comments": "No hay comentarios todavía"
+  },
+  "settings": {
+    "language": "Languaje",
+    "appearance": "Apariencia",
+    "notifications": "Notificaciones",
+    "dark-mode": "Modo oscuro",
+    "light-mode": "Modo claro",
+    "select-language": "Selecciona el idioma"
+  }
+}

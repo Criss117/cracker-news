@@ -1,7 +1,7 @@
 import {
   hackerNewsRepository,
   type HackerNewsRepository,
-} from "@api/core/stories/repositories/hacker-news.repository";
+} from "@cracker_news/api/core/stories/repositories/hacker-news.repository";
 
 export class FindStoryUseCase {
   constructor(private readonly _hackerNewsRepository: HackerNewsRepository) {}

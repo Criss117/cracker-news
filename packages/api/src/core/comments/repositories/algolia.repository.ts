@@ -1,6 +1,6 @@
 import { tryCatch } from "@cracker_news/utils/trycatch";
-import type { AlgoliaItem } from "./entities/algolia-item.entity";
-import { toComment } from "./mappers/comment.mapper";
+import type { AlgoliaItem } from "@cracker_news/utils/types/algolia-item.entity";
+import { toComment } from "@cracker_news/api/core/comments/repositories/mappers/comment.mapper";
 
 export class AlgoliaRepository {
   private readonly _algoliaApiUrl = "https://hn.algolia.com/api/v1";

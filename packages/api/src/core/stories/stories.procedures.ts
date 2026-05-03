@@ -1,13 +1,11 @@
-import z from "zod";
+import { z } from "zod";
 
-import { authedProcedure } from "@api/index";
-import { findAllStoriesUseCase } from "./usecases/find-all-stories.usecase";
-import { findStoryUseCase } from "./usecases/find-story.usecase";
+import { findAllStoriesUseCase } from "@cracker_news/api/core/stories/usecases/find-all-stories.usecase";
+import { findStoryUseCase } from "@cracker_news/api/core/stories/usecases/find-story.usecase";
+import { authedProcedure } from "@cracker_news/api/config";
 
 export const storiesProcedures = {
-  findStories: authedProcedure({
-    method: "GET",
-  })
+  findStories: authedProcedure
     .input(z.object({ page: z.coerce.number<number>().optional().default(1) }))
     .handler(({ input }) =>
       findAllStoriesUseCase.execute({
@@ -15,9 +13,7 @@ export const storiesProcedures = {
       }),
     ),
 
-  findStory: authedProcedure({
-    method: "GET",
-  })
+  findStory: authedProcedure
     .input(z.object({ id: z.coerce.number<number>() }))
     .handler(({ input }) => findStoryUseCase.execute(input.id)),
 };

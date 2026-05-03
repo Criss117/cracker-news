@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "uniwind";
+@import "heroui-native/styles";
+
+@theme {
+  /* Primitive Colors */
+  --white: oklch(100% 0 0);
+  --black: oklch(0% 0 0);
+  --snow: oklch(0.9911 0 0);
+  --eclipse: oklch(0.2103 0.0059 285.89);
+
+  /* Border & Radius */
+  --border-width: 1px;
+  --field-border-width: 0px;
+  --radius: 0.1rem;
+  --field-radius: 1rem;
+
+  /* Opacity */
+  --opacity-disabled: 0.5;
+
+  /* Font Family */
+  --font-sans: var(--font-inter);
+}
+
+@layer theme {
+  :root {
+    @variant light {
+      /* Theme Colors (Light Mode) */
+      --background: oklch(97.02% 0.01 36.66);
+      --foreground: oklch(21.03% 0.01 36.66);
+
+      --accent: oklch(66.78% 0.2232 36.66);
+      --accent-foreground: oklch(15% 0.03 36.66);
+
+      --surface: oklch(100% 0.005 36.66);
+      --surface-foreground: oklch(21.03% 0.01 36.66);
+      --surface-secondary: oklch(95.24% 0.008 36.66);
+      --surface-secondary-foreground: oklch(21.03% 0.01 36.66);
+      --surface-tertiary: oklch(93.73% 0.008 36.66);
+      --surface-tertiary-foreground: oklch(21.03% 0.01 36.66);
+
+      --overlay: oklch(100% 0.003 36.66);
+      --overlay-foreground: oklch(21.03% 0.01 36.66);
+      --backdrop: oklch(0% 0 0 / 20%);
+
+      --muted: oklch(55.17% 0.02 36.66);
+      --default: oklch(94% 0.01 36.66);
+      --default-foreground: oklch(21.03% 0.0059 36.66);
+
+      --field-background: oklch(100% 0.005 36.66);
+      --field-foreground: oklch(21.03% 0.01 36.66);
+      --field-placeholder: oklch(55.17% 0.02 36.66);
+      --field-border: transparent;
+
+      /* Status Colors */
+      --success: oklch(0.7113 0.2043 140.81);
+      --success-foreground: oklch(15% 0.05 140.81);
+      --warning: oklch(78.19% 0.1617 46.27);
+      --warning-foreground: oklch(21.03% 0.0059 46.27);
+      --danger: oklch(0.6291 0.2565 29.09);
+      --danger-foreground: oklch(98% 0.02 29.09);
+
+      --segment: oklch(100% 0.01 36.66);
+      --segment-foreground: oklch(21.03% 0.01 36.66);
+
+      --border: oklch(90% 0.01 36.66);
+      --separator: oklch(92% 0.01 36.66);
+      --scrollbar: oklch(87.1% 0.01 36.66);
+      --focus: var(--accent);
+      --link: var(--foreground);
+
+      /* Shadows */
+      --surface-shadow:
+        0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+      --overlay-shadow: 0 14px 28px 0 rgba(0, 0, 0, 0.03);
+    }
+
+    @variant dark {
+      color-scheme: dark;
+
+      /* Theme Colors (Dark Mode) */
+      --background: oklch(12% 0.01 36.66);
+      --foreground: oklch(99.11% 0.01 36.66);
+
+      --accent: oklch(66.78% 0.2232 36.66);
+      --accent-foreground: oklch(15% 0.03 36.66);
+
+      --surface: oklch(21.03% 0.02 36.66);
+      --surface-foreground: oklch(99.11% 0.01 36.66);
+      --surface-secondary: oklch(25.7% 0.015 36.66);
+      --surface-secondary-foreground: oklch(99.11% 0.01 36.66);
+      --surface-tertiary: oklch(27.21% 0.015 36.66);
+      --surface-tertiary-foreground: oklch(99.11% 0.01 36.66);
+
+      --overlay: oklch(21.03% 0.02 36.66);
+      --overlay-foreground: oklch(99.11% 0.01 36.66);
+
+      --muted: oklch(70.5% 0.02 36.66);
+      --default: oklch(27.4% 0.01 36.66);
+      --default-foreground: oklch(99.11% 0 0);
+
+      --field-background: oklch(21.03% 0.02 36.66);
+      --field-foreground: oklch(99.11% 0.01 36.66);
+      --field-placeholder: oklch(70.5% 0.02 36.66);
+      --field-border: transparent;
+
+      /* Status Colors */
+      --success: oklch(0.7113 0.2043 140.81);
+      --success-foreground: oklch(15% 0.05 140.81);
+      --warning: oklch(82.03% 0.1416 50.28);
+      --warning-foreground: oklch(21.03% 0.0059 50.28);
+      --danger: oklch(0.6291 0.2565 29.09);
+      --danger-foreground: oklch(98% 0.02 29.09);
+
+      --segment: oklch(39.64% 0.01 36.66);
+      --segment-foreground: oklch(99.11% 0.01 36.66);
+
+      --border: oklch(28% 0.01 36.66);
+      --separator: oklch(25% 0.01 36.66);
+      --scrollbar: oklch(70.5% 0.01 36.66);
+      --focus: var(--accent);
+
+      /* Shadows (Keep simplified for dark mode) */
+      --surface-shadow: 0 0 0 0 transparent inset;
+      --overlay-shadow: 0 0 1px 0 rgba(255, 255, 255, 0.2) inset;
+    }
+  }
+}
+
+@source '../node_modules/heroui-native/lib';

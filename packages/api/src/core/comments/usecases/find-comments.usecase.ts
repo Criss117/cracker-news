@@ -1,7 +1,7 @@
 import {
   algoliaRepository,
   type AlgoliaRepository,
-} from "@api/core/comments/repositories/algolia.repository";
+} from "@cracker_news/api/core/comments/repositories/algolia.repository";
 
 class FindCommentsUseCase {
   constructor(private readonly _algoliaRepository: AlgoliaRepository) {}

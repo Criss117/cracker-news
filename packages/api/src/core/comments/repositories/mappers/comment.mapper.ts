@@ -1,5 +1,5 @@
-import type { Comment } from "@api/core/comments/entities/comment.entity";
-import type { AlgoliaItem } from "@api/core/comments/repositories/entities/algolia-item.entity";
+import type { AlgoliaItem } from "@cracker_news/utils/types/algolia-item.entity";
+import type { Comment } from "@cracker_news/api/core/comments/entities/comment.entity";
 
 export function toComment(algoliaItem: AlgoliaItem): Comment {
   return {
