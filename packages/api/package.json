@@ -14,6 +14,7 @@
     "@cracker_news/db": "workspace:*",
     "@cracker_news/env": "workspace:*",
     "@cracker_news/utils": "workspace:*",
+    "drizzle-orm": "^0.45.1",
     "@orpc/client": "catalog:",
     "@orpc/openapi": "catalog:",
     "@orpc/server": "catalog:",

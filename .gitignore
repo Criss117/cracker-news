@@ -40,6 +40,9 @@ lerna-debug.log*
 # Better-T-Stack
 .alchemy
 
+# SDD
+.atl
+
 # Testing
 coverage
 .nyc_output
@@ -49,3 +52,5 @@ coverage
 .cache
 tmp
 temp
+
+*.db

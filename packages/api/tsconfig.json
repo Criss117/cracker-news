@@ -10,5 +10,5 @@
       "@cracker_news/api/*": ["./src/*"]
     }
   },
-  "references": [{ "path": "../utils" }]
+  "references": [{ "path": "../db" }, { "path": "../utils" }]
 }

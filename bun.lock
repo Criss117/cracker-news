@@ -114,6 +114,7 @@
         "@orpc/zod": "catalog:",
         "@upstash/redis": "1.37.0",
         "dotenv": "catalog:",
+        "drizzle-orm": "^0.45.1",
         "p-limit": "7.3.0",
         "zod": "catalog:",
       },
