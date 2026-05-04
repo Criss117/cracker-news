@@ -18,6 +18,7 @@
     "@orpc/openapi": "catalog:",
     "@orpc/server": "catalog:",
     "@orpc/zod": "catalog:",
+    "@upstash/redis": "1.37.0",
     "dotenv": "catalog:",
     "p-limit": "7.3.0",
     "zod": "catalog:"
@@ -26,5 +27,10 @@
     "@cracker_news/config": "workspace:*",
     "elysia": "catalog:",
     "typescript": "^6"
-  }
+  },
+  "references": [
+    {
+      "path": "../utils"
+    }
+  ]
 }

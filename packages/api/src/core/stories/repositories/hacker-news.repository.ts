@@ -1,5 +1,4 @@
 import { MAX_FETCH_SIZE } from "@cracker_news/utils/constants";
-import { resultFactory, tryCatch } from "@cracker_news/utils/trycatch";
 import pLimit from "p-limit";
 
 import { toStorySummary } from "./mappers/story.mapper";
@@ -7,6 +6,7 @@ import type {
   HackerNewsItem,
   HackerNewsStoryType,
 } from "@cracker_news/utils/types/hacker-news-types";
+import { resultFactory, tryCatch } from "@cracker_news/utils/trycatch";
 
 const limitConcurrency = pLimit(5);
 

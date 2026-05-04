@@ -2,10 +2,8 @@
   "name": "@cracker_news/db",
   "type": "module",
   "exports": {
-    ".": {
-      "default": "./src/index.ts"
-    },
     "./*": {
+      "types": "./dist/*.d.ts",
       "default": "./src/*.ts"
     }
   },

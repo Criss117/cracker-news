@@ -9,5 +9,6 @@
     "paths": {
       "@cracker_news/api/*": ["./src/*"]
     }
-  }
+  },
+  "references": [{ "path": "../utils" }]
 }

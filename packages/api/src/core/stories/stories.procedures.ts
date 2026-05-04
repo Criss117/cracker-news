@@ -8,7 +8,9 @@ import { findStoriesDto } from "./dtos/find-stories.dto";
 export const storiesProcedures = {
   findStories: authedProcedure
     .input(findStoriesDto)
-    .handler(({ input }) => findAllStoriesUseCase.execute(input)),
+    .handler(({ input, context }) =>
+      findAllStoriesUseCase.execute(context.deviceId, input),
+    ),
 
   findStory: authedProcedure
     .input(z.object({ id: z.coerce.number<number>() }))

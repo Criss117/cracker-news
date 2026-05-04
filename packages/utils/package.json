@@ -1,17 +1,13 @@
 {
   "name": "@cracker_news/utils",
+  "type": "module",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
   "exports": {
     "./*": {
+      "types": "./dist/*.d.ts",
       "default": "./src/*.ts"
     }
-  },
-  "dependencies": {
-    "@t3-oss/env-core": "^0.13.1",
-    "dotenv": "catalog:",
-    "zod": "catalog:"
   },
   "devDependencies": {
     "@cracker_news/config": "workspace:*",

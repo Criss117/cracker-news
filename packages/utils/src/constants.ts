@@ -1,10 +1,20 @@
-export const MILISECOND = 1;
-export const SECOND = 1000 * MILISECOND;
-export const MINUTE = 60 * SECOND;
-export const HOUR = 60 * MINUTE;
-export const DAY = 24 * HOUR;
+export const TIME = {
+  ON_MS: {
+    MS: 1,
+    SECOND: 1000,
+    MINUTE: 60 * 1000,
+    HOUR: 60 * 60 * 1000,
+    DAY: 24 * 60 * 60 * 1000,
+  },
+  ON_SECONDS: {
+    MS: 1000,
+    SECOND: 1,
+    MINUTE: 60,
+    HOUR: 60 * 60,
+    DAY: 24 * 60 * 60,
+  },
+} as const;
 
-export const MAX_CACHE_TTL = 20 * MINUTE;
 export const MAX_FETCH_SIZE = 20;
 export const DEFAULT_LIMIT = 20;
 

@@ -64,6 +64,6 @@ new Elysia()
     },
   )
   .get("/", () => "OK")
-  .listen({ port: 8080, hostname: "0.0.0.0" }, () => {
-    console.log("Server is running on http://localhost:8080");
+  .listen({ port: 3000, hostname: "0.0.0.0" }, ({ port, hostname }) => {
+    console.log("Server is running on http://%s:%d", hostname, port);
   });
