@@ -1,11 +1,12 @@
+import { FlashList } from "@shopify/flash-list";
+import { Separator } from "heroui-native";
+import { useCallback, useMemo, useRef } from "react";
+import { useTranslation } from "react-i18next";
+import { View } from "react-native";
+
 import { useFindComments } from "@/hooks/use-find-comments";
 import { CommentThread } from "@/presentation/components/comment-thread";
 import { Text } from "@/presentation/components/text";
-import { FlashList } from "@shopify/flash-list";
-import { Separator } from "heroui-native";
-import { useCallback, useMemo } from "react";
-import { useTranslation } from "react-i18next";
-import { RefreshControl, View } from "react-native";
 
 interface Props {
   itemid: number;
@@ -47,6 +48,8 @@ export function CommentsSection({
   refetchDetail,
   isRefetchingDetail,
 }: Props) {
+  const itemHeights = useRef<number[]>([]);
+
   const { t } = useTranslation();
   const {
     data,
@@ -61,6 +64,15 @@ export function CommentsSection({
     refetchComments();
   }, [refetchDetail, refetchComments]);
 
+  const renderHeader = useCallback(
+    () => (
+      <HeaderComponent
+        listHeader={listHeader}
+        numOfComments={comments.length}
+      />
+    ),
+    [listHeader, comments.length],
+  );
   const isRefetching = isRefetchingComments || (isRefetchingDetail ?? false);
 
   return (
@@ -68,12 +80,7 @@ export function CommentsSection({
       data={comments}
       keyExtractor={(item) => String(item.id)}
       renderItem={({ item }) => <CommentThread item={item} depth={0} />}
-      ListHeaderComponent={() => (
-        <HeaderComponent
-          listHeader={listHeader}
-          numOfComments={comments.length}
-        />
-      )}
+      ListHeaderComponent={renderHeader}
       ItemSeparatorComponent={() => <View className="h-4" />}
       contentContainerClassName="mt-5 gap-y-4 pb-14"
       showsVerticalScrollIndicator={false}
@@ -89,13 +96,25 @@ export function CommentsSection({
       }
       onRefresh={handleRefresh}
       refreshing={isRefetching}
-      refreshControl={<RefreshControl refreshing={isRefetching} />}
+      overrideItemLayout={(layout, item) => {
+        const textLength = item.text?.length ?? 0;
+        const childrenCount = item.children?.length ?? 0;
+
+        if (textLength > 500 || childrenCount > 3) {
+          layout.span = 488;
+        } else {
+          layout.span = 262;
+        }
+      }}
     />
   );
 }
 
 export function CommentsSectionSkeleton({ listHeader }: Props) {
-  const comments = useMemo(() => Array(10).map((_, i) => i), []);
+  const comments = useMemo(
+    () => Array.from({ length: 10 }).map((_, i) => i),
+    [],
+  );
 
   return (
     <FlashList
