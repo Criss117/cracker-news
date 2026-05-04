@@ -54,7 +54,7 @@ export class StoriesCache {
 
     if (!raws) return [];
 
-    return Object.values(raws);
+    return Object.values(raws).filter(Boolean);
   }
 }
 

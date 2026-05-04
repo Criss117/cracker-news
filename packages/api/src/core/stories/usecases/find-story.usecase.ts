@@ -6,7 +6,7 @@ import {
   storiesCache,
   type StoriesCache,
 } from "@cracker_news/api/core/stories/repositories/cache/stories.cache";
-import { tryCatch } from "@cracker_news/utils/src/trycatch";
+import { tryCatch } from "@cracker_news/utils/trycatch";
 
 export class FindStoryUseCase {
   constructor(

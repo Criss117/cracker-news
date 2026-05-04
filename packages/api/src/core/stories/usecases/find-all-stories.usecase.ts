@@ -45,7 +45,7 @@ export class FindAllStoriesUseCase {
   private async getStories(ids: number[]) {
     const [cached] = await tryCatch(this._storiesCache.getStories(ids));
 
-    if (cached && cached.length > 0) {
+    if (cached && cached.length > 0 && cached.length === ids.length) {
       return cached;
     }
 
