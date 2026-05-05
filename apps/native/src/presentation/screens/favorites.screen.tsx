@@ -1,32 +1,18 @@
-import { useMemo } from "react";
-
-import { useFindBestStories } from "@/hooks/use-find-stories";
 import {
   DefaultNewsScreen,
   DefaultNewsScreenSkeleton,
 } from "@/presentation/components/default-news-screen";
+import { useFavorites } from "@/hooks/use-favorites";
 
 export function FavoritesScreen() {
-  const {
-    data,
-    fetchNextPage,
-    isFetchingNextPage,
-    hasNextPage,
-    refetch,
-    isRefetching,
-  } = useFindBestStories();
-
-  const flatItems = useMemo(
-    () => data?.pages.flatMap((p) => p.items) ?? [],
-    [data],
-  );
+  const { data, refetch, isRefetching } = useFavorites();
 
   return (
     <DefaultNewsScreen
-      items={flatItems}
-      fetchNextPage={fetchNextPage}
-      isFetchingNextPage={isFetchingNextPage}
-      hasNextPage={hasNextPage}
+      items={data}
+      fetchNextPage={() => {}}
+      isFetchingNextPage={false}
+      hasNextPage={false}
       refetch={refetch}
       isRefetching={isRefetching}
     />

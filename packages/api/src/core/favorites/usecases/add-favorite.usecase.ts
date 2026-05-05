@@ -5,9 +5,7 @@ import {
 import { tryCatch } from "@cracker_news/utils/trycatch";
 
 export class AddFavoriteUseCase {
-  constructor(
-    private readonly _favoritesRepository: FavoritesRepository,
-  ) {}
+  constructor(private readonly _favoritesRepository: FavoritesRepository) {}
 
   public async execute(deviceId: string, storyId: number) {
     const [, deviceError] = await tryCatch(

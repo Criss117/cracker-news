@@ -3,22 +3,22 @@ import {
   hackerNewsRepository,
   type HackerNewsRepository,
 } from "@cracker_news/api/core/stories/repositories/hacker-news.repository";
-import type { FindStoriesDto } from "../dtos/find-stories.dto";
+import type { FindStoriesDto } from "@cracker_news/api/core/stories/dtos/find-stories.dto";
 import { tryCatch } from "@cracker_news/utils/trycatch";
 import {
   storiesIdsCache,
   type StoriesIdsCache,
-} from "../repositories/cache/stories-ids.cache";
+} from "@cracker_news/api/core/stories/repositories/cache/stories-ids.cache";
 import {
-  storiesCache,
-  type StoriesCache,
-} from "../repositories/cache/stories.cache";
+  findStoriesByIdsUseCase,
+  type FindStoriesByIdsUseCase,
+} from "@cracker_news/api/core/stories/usecases/find-stories-by-ids.usecase";
 
 export class FindAllStoriesUseCase {
   constructor(
     private readonly _hackerNewsRepository: HackerNewsRepository,
     private readonly _storiesIdsCache: StoriesIdsCache,
-    private readonly _storiesCache: StoriesCache,
+    private readonly _findStoriesByIdsUseCase: FindStoriesByIdsUseCase,
   ) {}
 
   public async execute(deviceId: string, options: FindStoriesDto) {
@@ -30,7 +30,7 @@ export class FindAllStoriesUseCase {
 
     const pageIds = storyIds.slice(start, end);
 
-    const stories = await this.getStories(pageIds);
+    const stories = await this._findStoriesByIdsUseCase.execute(pageIds);
 
     return {
       items: stories,
@@ -40,23 +40,6 @@ export class FindAllStoriesUseCase {
       totalPages: Math.ceil(storyIds.length / DEFAULT_LIMIT),
       itemsPerPage: DEFAULT_LIMIT,
     };
-  }
-
-  private async getStories(ids: number[]) {
-    const [cached] = await tryCatch(this._storiesCache.getStories(ids));
-
-    if (cached && cached.length > 0 && cached.length === ids.length) {
-      return cached;
-    }
-
-    const [stories, errorStories] =
-      await this._hackerNewsRepository.getStories(ids);
-
-    if (errorStories) throw errorStories;
-
-    this._storiesCache.setStories(stories);
-
-    return stories;
   }
 
   private async getStoriesIds(deviceId: string, type: FindStoriesDto["type"]) {
@@ -81,5 +64,5 @@ export class FindAllStoriesUseCase {
 export const findAllStoriesUseCase = new FindAllStoriesUseCase(
   hackerNewsRepository,
   storiesIdsCache,
-  storiesCache,
+  findStoriesByIdsUseCase,
 );

@@ -1,15 +1,15 @@
+import { and, desc, eq } from "drizzle-orm";
+
 import { db } from "@cracker_news/db";
 import { devices } from "@cracker_news/db/schema/devices";
 import { favorites } from "@cracker_news/db/schema/favorites";
 import { tryCatch } from "@cracker_news/utils/trycatch";
-import { and, desc, eq } from "drizzle-orm";
-import type { FavoriteItem } from "../entities/favorite.entity";
 
 export interface FavoritesRepository {
   upsertDevice(deviceId: string): Promise<void>;
   addFavorite(deviceId: string, storyId: number): Promise<boolean>;
   removeFavorite(deviceId: string, storyId: number): Promise<boolean>;
-  listFavorites(deviceId: string): Promise<FavoriteItem[]>;
+  listFavorites(deviceId: string): Promise<number[]>;
   isFavorite(deviceId: string, storyId: number): Promise<boolean>;
 }
 
@@ -27,10 +27,7 @@ class DrizzleFavoritesRepository implements FavoritesRepository {
     storyId: number,
   ): Promise<boolean> {
     const [result, error] = await tryCatch(
-      db
-        .insert(favorites)
-        .values({ deviceId, storyId })
-        .onConflictDoNothing(),
+      db.insert(favorites).values({ deviceId, storyId }).onConflictDoNothing(),
     );
 
     if (error) throw error;
@@ -55,12 +52,11 @@ class DrizzleFavoritesRepository implements FavoritesRepository {
     return result.rowsAffected > 0;
   }
 
-  public async listFavorites(deviceId: string): Promise<FavoriteItem[]> {
+  public async listFavorites(deviceId: string): Promise<number[]> {
     const [result, error] = await tryCatch(
       db
         .select({
           storyId: favorites.storyId,
-          createdAt: favorites.createdAt,
         })
         .from(favorites)
         .where(eq(favorites.deviceId, deviceId))
@@ -69,13 +65,10 @@ class DrizzleFavoritesRepository implements FavoritesRepository {
 
     if (error) throw error;
 
-    return result;
+    return result.map((item) => item.storyId);
   }
 
-  public async isFavorite(
-    deviceId: string,
-    storyId: number,
-  ): Promise<boolean> {
+  public async isFavorite(deviceId: string, storyId: number): Promise<boolean> {
     const [result, error] = await tryCatch(
       db
         .select({ id: favorites.id })

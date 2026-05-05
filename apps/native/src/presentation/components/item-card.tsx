@@ -9,6 +9,7 @@ import { formatDate } from "@/lib/utils";
 import { Text } from "@/presentation/components/text";
 import { MaterialIcons } from "@/presentation/components/whit-uniwind";
 import { StorySummary } from "@/hooks/use-find-stories";
+import { FavoriteButton } from "./favorite-button";
 
 interface Props {
   item: StorySummary;
@@ -60,10 +61,7 @@ export const ItemCard = memo(function ItemCard({ item }: Props) {
               </Card.Description>
             </View>
 
-            {/* <FavoriteButton
-              itemId={item.id}
-              isFavorite={item.isFavorite ?? false}
-            /> */}
+            <FavoriteButton itemId={item.id} />
           </Card.Header>
         </View>
       </Card>

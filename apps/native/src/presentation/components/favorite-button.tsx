@@ -1,24 +1,34 @@
+import { useMemo } from "react";
 import { PressableFeedback, useThemeColor } from "heroui-native";
 
-import { useFavorites } from "@/hooks/use-favorites";
+import { useFavorites, useMutateFavorites } from "@/hooks/use-favorites";
 import { MaterialIcons } from "./whit-uniwind";
 
 interface Props {
   itemId: number;
-  isFavorite: boolean;
 }
 
-export function FavoriteButton({ itemId, isFavorite }: Props) {
-  const { addFavorite, removeFavorite } = useFavorites();
+export function FavoriteButton({ itemId }: Props) {
+  const { data } = useFavorites();
+  const { add, remove } = useMutateFavorites();
   const [accent] = useThemeColor(["accent"]);
 
-  const isPending = addFavorite.isPending || removeFavorite.isPending;
+  const isFav = useMemo(
+    () => data?.some((item) => item.id === itemId) ?? false,
+    [data, itemId],
+  );
+
+  const isPending = add.isPending || remove.isPending;
 
   const toggleFavorite = () => {
-    if (isFavorite) {
-      removeFavorite.mutate(itemId);
+    if (!isFav) {
+      add.mutate({
+        storyId: itemId,
+      });
     } else {
-      addFavorite.mutate(itemId);
+      remove.mutate({
+        storyId: itemId,
+      });
     }
   };
 
@@ -32,9 +42,9 @@ export function FavoriteButton({ itemId, isFavorite }: Props) {
       className="size-8 flex items-center justify-center"
     >
       <MaterialIcons
-        name={isFavorite ? "star" : "star-outline"}
+        name={isFav ? "star" : "star-outline"}
         size={30}
-        color={isFavorite ? accent : undefined}
+        color={isFav ? accent : undefined}
         className="dark:text-white"
         disabled={isPending}
       />
